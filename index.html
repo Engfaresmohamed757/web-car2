@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kfcar- Premium Car Parts Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+        </select>
+    </div>
+
+    <!-- BMW Video Hero Section -->
+    <section class="video-hero-section" id="home">
+        <div class="video-hero-container">
+            <video autoplay loop muted playsinline id="bmwVideo">
+                <!-- BMW Car Video - Replace with your own BMW video URL -->
+                <source src="./img/viduo/a2ec750b7782086c27b49db76eac122b.mp4" type="video/mp4">
+                <!-- Alternative video sources -->
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            </video>
+            <div class="video-hero-overlay"></div>
+            <div class="video-hero-content">
+                <h1 class="video-hero-title" data-translate="hero.title">Premium Car Parts</h1>
+                <p class="video-hero-subtitle" data-translate="hero.subtitle">Experience the future of automotive parts shopping</p>
+                <button class="cta-btn" id="exploreBtn" data-translate="hero.explore">Explore Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="brand">
+                    <img class="site-logo" src="./img/logo.png" alt="Horus logo"/>
+                    <span class="site-name">Kfcar</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" data-translate="nav.home">Home</a></li>
+                <li><a href="#car-brands" class="nav-link" data-translate="nav.carBrands">Car Brands</a></li>
+                <li><a href="#parts" class="nav-link" data-translate="nav.parts">Parts</a></li>
+                <li><a href="#contact" class="nav-link" data-translate="nav.contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="admin-btn" id="adminBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="btn btn-secondary" id="logoutBtn" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car Brands Section -->
+    <section id="car-brands" class="car-brands-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="carBrands.title">Choose Your Car Brand</h2>
+            <p class="section-subtitle" data-translate="carBrands.subtitle">We provide parts for all car brands</p>
+            <div class="brands-grid" id="brandsGrid">
+                <div class="brand-card" data-brand="bmw">
+                    <img src="./img/bmw.png" alt="BMW" class="brand-logo">
+                    <h3>BMW</h3>
+                    <p data-translate="carBrands.bmw">Original BMW Parts</p>
+                </div>
+                <div class="brand-card" data-brand="mercedes">
+                    <img src="./img/Mercedes-Benz-emblem-1926-640x550.jpg" alt="Mercedes" class="brand-logo">
+                    <h3>Mercedes-Benz</h3>
+                    <p data-translate="carBrands.mercedes">Original Mercedes Parts</p>
+                </div>
+                <div class="brand-card" data-brand="audi">
+                    <img src="./img/audi-logo-2016-download (1).png" alt="Audi" class="brand-logo">
+                    <h3>Audi</h3>
+                    <p data-translate="carBrands.audi">Original Audi Parts</p>
+                </div>
+                <div class="brand-card" data-brand="toyota">
+                    <img src="./img/Toyota.png" alt="Toyota" class="brand-logo">
+                    <h3>Toyota</h3>
+                    <p data-translate="carBrands.toyota">Original Toyota Parts</p>
+                </div>
+                <div class="brand-card" data-brand="honda">
+                    <img src="./img/Honda.png" alt="Honda" class="brand-logo">
+                    <h3>Honda</h3>
+                    <p data-translate="carBrands.honda">Original Honda Parts</p>
+                </div>
+                <div class="brand-card" data-brand="ford">
+                    <img src="./img/Ford.png" alt="Ford" class="brand-logo">
+                    <h3>Ford</h3>
+                    <p data-translate="carBrands.ford">Original Ford Parts</p>
+                </div>
+                <div class="brand-card" data-brand="nissan">
+                    <img src="./img/Nissan.jpg" alt="Nissan" class="brand-logo">
+                    <h3>Nissan</h3>
+                    <p data-translate="carBrands.nissan">Original Nissan Parts</p>
+                </div>
+                <div class="brand-card" data-brand="hyundai">
+                    <img src="./img/Hyundai.png" alt="Hyundai" class="brand-logo">
+                    <h3>Hyundai</h3>
+                    <p data-translate="carBrands.hyundai">Original Hyundai Parts</p>
+                </div>
+                <div class="brand-card" data-brand="chevrolet">
+                    <img src="./img/Chevrolet.png" alt="Chevrolet" class="brand-logo">
+                    <h3>Chevrolet</h3>
+                    <p data-translate="carBrands.chevrolet">Original Chevrolet Parts</p>
+                </div>
+                <div class="brand-card" data-brand="volkswagen">
+                    <img src="./img/Volkswagen.jpg" alt="Volkswagen" class="brand-logo">
+                    <h3>Volkswagen</h3>
+                    <p data-translate="carBrands.volkswagen">Original Volkswagen Parts</p>
+                </div>
+                <div class="brand-card" data-brand="kia">
+                    <img src="./img/Kia Logo PNG.jpg" alt="Kia" class="brand-logo">
+                    <h3>Kia</h3>
+                    <p data-translate="carBrands.kia">Original Kia Parts</p>
+                </div>
+                <div class="brand-card" data-brand="mazda">
+                    <img src="./img/mazda-logo-2018-vertical-download.png" alt="Mazda" class="brand-logo">
+                    <h3>Mazda</h3>
+                    <p data-translate="carBrands.mazda">Original Mazda Parts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Parts Section -->
+    <section id="parts" class="parts-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="parts.title">Car Parts</h2>
+            <div class="parts-filters">
+                <button class="filter-btn active" data-filter="all" data-translate="parts.all">All Parts</button>
+                <button class="filter-btn" data-filter="engine" data-translate="parts.engine">Engine Parts</button>
+                <button class="filter-btn" data-filter="brake" data-translate="parts.brake">Brake Parts</button>
+                <button class="filter-btn" data-filter="suspension" data-translate="parts.suspension">Suspension</button>
+                <button class="filter-btn" data-filter="electrical" data-translate="parts.electrical">Electrical</button>
+                <button class="filter-btn" data-filter="body" data-translate="parts.body">Body Parts</button>
+            </div>
+            <div class="parts-grid" id="partsGrid">
+                <!-- Parts will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales & Customers Section -->
+    <section id="sales-customers" class="sales-customers-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-translate="sales.title">Sales & Customers</h2>
+            <div class="sales-tabs">
+                <button class="tab-btn active" data-tab="sales" data-translate="sales.salesTab">Sales</button>
+                <button class="tab-btn" data-tab="customers" data-translate="sales.customersTab">Customers</button>
+            </div>
+            <div class="tab-content active" id="salesTab">
+                <div class="sales-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h3 id="totalSales">$0</h3>
+                        <p data-translate="sales.totalSales">Total Sales</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3 id="totalOrders">0</h3>
+                        <p data-translate="sales.totalOrders">Total Orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="totalCustomers">0</h3>
+                        <p data-translate="sales.totalCustomers">Total Customers</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>$0</h3>
+                        <p>Net Profit</p>
+                    </div>
+                </div>
+                <div class="sales-list" id="salesList">
+                    <!-- Sales will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-content" id="customersTab">
+                <div class="customers-list" id="customersList">
+                    <!-- Customers will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h3 data-translate="admin.title">Admin Panel</h3>
+                <button class="close-btn" id="closeAdmin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="products" data-translate="admin.products">Products</button>
+                    <button class="tab-btn" data-tab="images" data-translate="admin.images">Image Upload</button>
+                    <button class="tab-btn" data-tab="orders" data-translate="admin.orders">Orders</button>
+                </div>
+                
+                <div class="tab-content active" id="productsTab">
+                    <h4 data-translate="admin.manageProducts">Manage Products</h4>
+                    <form class="product-form" id="productForm">
+                        <input type="hidden" id="productIdToEdit">
+                        <input type="text" placeholder="Product Name" id="productName" required>
+                        <input type="number" placeholder="Price" id="productPrice" required>
+                        <textarea placeholder="Description" id="productDescription"></textarea>
+                        <select id="productBrand">
+                            <option value="bmw">BMW</option>
+                            <option value="mercedes">Mercedes</option>
+                            <option value="audi">Audi</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="honda">Honda</option>
+                            <option value="ford">Ford</option>
+                            <option value="nissan">Nissan</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="chevrolet">Chevrolet</option>
+                            <option value="volkswagen">Volkswagen</option>
+                            <option value="kia">Kia</option>
+                            <option value="mazda">Mazda</option>
+                        </select>
+                        <select id="productCategory">
+                            <option value="engine">Engine Parts</option>
+                            <option value="brake">Brake Parts</option>
+                            <option value="suspension">Suspension</option>
+                            <option value="electrical">Electrical</option>
+                            <option value="body">Body Parts</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary" id="productFormSubmitBtn" data-translate="admin.addProduct">Add Product</button>
+                    </form>
+                    <div class="products-list" id="adminProductsList">
+                        <!-- Admin products list -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="imagesTab">
+                    <h4 data-translate="admin.uploadImages">Upload Images from Device</h4>
+                    <div class="image-upload-section">
+                        <div class="upload-area">
+                            <input type="file" id="imageUploadInput" accept="image/*" multiple>
+                            <label for="imageUploadInput" class="upload-label-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span data-translate="admin.chooseImages">Choose Images from Device</span>
+                            </label>
+                        </div>
+                        <div class="image-preview" id="imagePreview">
+                            <!-- Preview images will be shown here -->
+                        </div>
+                        <button class="btn btn-primary" id="uploadImagesBtn" data-translate="admin.upload">Upload Images</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="ordersTab">
+                    <h4 data-translate="admin.manageOrders">Manage Orders</h4>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productDetailsModal">
+        <div class="modal-content product-details-modal">
+            <div class="modal-header">
+                <h3 data-translate="productDetails.title">Product Details</h3>
+                <button class="close-btn" id="closeProductDetails">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="product-details-content">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img id="mainProductImage" src="" alt="Product Image">
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 id="productDetailsName">Product Name</h4>
+                        <div class="product-price-section">
+                            <span class="current-price" id="productDetailsPrice">$0.00</span>
+                        </div>
+                        <div class="product-description" id="productDetailsDescription">
+                            Product description will be loaded here...
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" id="addToCartFromDetails">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span data-translate="productDetails.addToCart">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="cart.title">Shopping Cart</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-total">
+                    <h4 data-translate="cart.total">Total: $<span id="cartTotal">0.00</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearCart" data-translate="cart.clear">Clear Cart</button>
+                <button class="btn btn-primary" id="checkoutBtn" data-translate="cart.checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button class="close-btn" id="closeLogin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="checkout-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="contact.title">Follow Us</h2>
+            <div class="social-media-container">
+                <a href="https://www.facebook.com/obourinstitutes/?locale=ar_AR" target="_blank" class="social-link facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/oust.eg" target="_blank" class="social-link instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://x.com/Auto_Porn" target="_blank" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="https://www.youtube.com/@twinpower99" target="_blank" class="social-link">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-translate="footer.about">About HORUS</h3>
+                    <p data-translate="footer.description">Premium car parts for modern vehicles. Experience quality, reliability, and innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer.quickLinks">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-translate="nav.home">Home</a></li>
+                        <li><a href="#car-brands" data-translate="nav.carBrands">Car Brands</a></li>
+                        <li><a href="#parts" data-translate="nav.parts">Parts</a></li>
+                        <li><a href="#contact" data-translate="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer.customerService">Customer Service</h3>
+                    <ul>
+                        <li><a href="#" data-translate="footer.shipping">Shipping Info</a></li>
+                        <li><a href="#" data-translate="footer.returns">Returns</a></li>
+                        <li><a href="#" data-translate="footer.faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="footer.contactInfo">Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i>faresdezel575@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +20 10 15299592</p>
+                    <p><i class="fas fa-map-marker-alt"></i> New York, USA</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kfcar. <span data-translate="footer.rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Placeholder -->
+    <div id="notification-container"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
